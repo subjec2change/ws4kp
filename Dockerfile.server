@@ -3,7 +3,8 @@ FROM node:24-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=secret,id=host_ca,required=true \
+	NODE_EXTRA_CA_CERTS=/run/secrets/host_ca npm ci --legacy-peer-deps --loglevel=verbose
 COPY . .
 RUN npm run build \
 	# the server serves /music from server/music, so this copy is never used
@@ -16,7 +17,8 @@ ENV NODE_ENV=production \
 	DIST=1
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN --mount=type=secret,id=host_ca,required=true \
+	NODE_EXTRA_CA_CERTS=/run/secrets/host_ca npm ci --omit=dev --legacy-peer-deps && npm cache clean --force
 
 COPY index.mjs ./
 COPY proxy ./proxy
