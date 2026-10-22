@@ -143,6 +143,7 @@ body {
 }
 
 #divTwc {
+	--custom-ticker-height: 0px;
 	display: block;
 	background-color: #000000;
 	color: #ffffff;
@@ -161,7 +162,7 @@ body {
 
 #divTwcMain {
 	width: p.$standard-width;
-	height: p.$standard-height;
+	height: calc(#{p.$standard-height} + var(--custom-ticker-height));
 	position: relative;
 
 	.wide & {
@@ -169,7 +170,7 @@ body {
 	}
 
 	.enhanced.portrait & {
-		height: p.$portrait-height;
+		height: calc(#{p.$portrait-height} + var(--custom-ticker-height));
 	}
 }
 
@@ -342,7 +343,7 @@ body {
 #container {
 	position: relative;
 	width: p.$standard-width;
-	height: p.$standard-height;
+	height: calc(#{p.$standard-height} + var(--custom-ticker-height));
 	// overflow: hidden;
 	background-image: url(../images/backgrounds/1.png);
 	transform-origin: 0 0;
@@ -350,7 +351,7 @@ body {
 
 	.portrait.enhanced & {
 		width: p.$portrait-width;
-		height: p.$portrait-height;
+		height: calc(#{p.$portrait-height} + var(--custom-ticker-height));
 		background-image: url(../images/backgrounds/1-portrait.png);
 	}
 }
@@ -359,13 +360,6 @@ body {
 	width: p.$wide-width;
 	background: url(../images/backgrounds/1-wide.png);
 	background-repeat: no-repeat;
-}
-
-#divTwc:fullscreen #container,
-.kiosk #divTwc #container {
-	// background-image: none;
-	width: unset;
-	height: unset;
 }
 
 #loading {
@@ -405,6 +399,8 @@ body {
 
 #settings {
 	margin-bottom: 15px;
+
+	[hidden] { display: none; }
 }
 
 #enabledDisplays,

@@ -181,7 +181,7 @@
 	overflow: hidden;
 	margin-top: 3px;
 	position: absolute;
-	bottom: 0px;
+	bottom: var(--custom-ticker-height);
 	z-index: 1;
 
 	// adjust for wide
@@ -242,4 +242,44 @@
 
 
 
+}
+
+#custom-ticker {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: var(--custom-ticker-height);
+	overflow: hidden;
+	font-family: 'Star4000';
+	font-size: 28px;
+	line-height: 44px;
+	z-index: 2;
+	&[hidden] { display: none; }
+	.custom-ticker-track,
+	.custom-ticker-group { display: flex; width: max-content; }
+	.custom-ticker-group { flex-shrink: 0; }
+	.custom-ticker-message { white-space: pre; padding-right: 64px; }
+	// One accessible copy, without announcing each visual loop.
+	.custom-ticker-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.custom-ticker-track { display: none; }
+		.custom-ticker-text {
+			position: static;
+			width: auto;
+			height: 100%;
+			padding: 0 12px;
+			font-size: 22px;
+			line-height: 32px;
+			white-space: pre;
+			overflow: auto;
+			clip-path: none;
+		}
+	}
 }

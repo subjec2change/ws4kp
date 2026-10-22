@@ -20,6 +20,7 @@ const weatherParameters = {};
 const init = async () => {
 	// set up the resize handler with debounce logic to prevent rapid-fire calls
 	let resizeTimeout;
+	window.addEventListener('custom-ticker-layout', () => resize(true));
 
 	// Handle fullscreen change events and trigger an immediate resize calculation
 	const fullscreenEvents = ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'];
@@ -372,6 +373,7 @@ const isIOS = () => {
 // Track the last applied scale to avoid redundant operations
 let lastAppliedScale = null;
 let lastAppliedKioskMode = null;
+let lastAppliedDimensions = '';
 
 // Helper function to clear CSS properties from elements
 const clearElementStyles = (element, properties) => {
@@ -396,9 +398,10 @@ const scaling = () => {
 		BASE_SIZE.width = 640 + 107 + 107;
 	}
 
-	if (settings.portrait?.value) {
+	if (settings.portrait?.value && settings.enhanced?.value) {
 		BASE_SIZE.height = 1137;
 	}
+	BASE_SIZE.height += parseFloat(getComputedStyle(document.querySelector('#divTwc')).getPropertyValue('--custom-ticker-height')) || 0;
 	return {
 		BASE_SIZE,
 	};
@@ -421,7 +424,11 @@ const resize = (force = false) => {
 
 	// Use window width instead of bottom container width to avoid zero-dimension issues
 	const widthZoomPercent = window.innerWidth / targetWidth;
-	const heightZoomPercent = window.innerHeight / BASE_SIZE.height;
+	const controlsHeight = document.querySelector('#divTwcBottom')?.offsetHeight || 0;
+	const availableHeight = window.innerHeight - ((isFullscreen || isKioskMode) ? controlsHeight : 0);
+	const heightZoomPercent = (isFullscreen || isKioskMode)
+		? availableHeight / BASE_SIZE.height
+		: window.innerHeight / (BASE_SIZE.height + controlsHeight);
 
 	// Standard scaling: fit within both dimensions
 	const scale = Math.min(widthZoomPercent, heightZoomPercent);
@@ -442,14 +449,16 @@ const resize = (force = false) => {
 	// Skip redundant resize operations if scale and mode haven't changed (unless forced)
 	const scaleChanged = Math.abs((lastAppliedScale || 0) - scale) > 0.001;
 	const modeChanged = lastAppliedKioskMode !== isKioskLike;
+	const dimensions = `${BASE_SIZE.width}:${BASE_SIZE.height}:${controlsHeight}`;
 
-	if (!force && !scaleChanged && !modeChanged) {
+	if (!force && !scaleChanged && !modeChanged && dimensions === lastAppliedDimensions) {
 		return; // No meaningful change, skip resize operation
 	}
 
 	// Update tracking variables
 	lastAppliedScale = scale;
 	lastAppliedKioskMode = isKioskLike;
+	lastAppliedDimensions = dimensions;
 	window.currentScale = scale; // Make scale available to settings module
 
 	const wrapper = document.querySelector('#divTwc');
@@ -540,7 +549,7 @@ const resize = (force = false) => {
 		let offsetY = 0;
 
 		if (isPortrait) {
-			offsetY = (window.innerHeight - scaledHeight) / 2; // center vertically, align to left edge
+			offsetY = (availableHeight - scaledHeight) / 2; // center above navigation
 		} else {
 			offsetX = (window.innerWidth - scaledWidth) / 2; // center horizontally, align to top edge
 		}
@@ -576,7 +585,7 @@ const resize = (force = false) => {
 		// Set positioning values for CSS-based centering
 		transformOrigin = 'center center'; // Scale from center point
 		leftPosition = '50%'; // Position at 50% from left
-		topPosition = '50%'; // Position at 50% from top
+		topPosition = `${availableHeight / 2}px`; // Center above the unscaled control bar
 		marginLeft = `-${wrapperWidth / 2}px`; // Pull back by half width
 		marginTop = `-${wrapperHeight / 2}px`; // Pull back by half height
 	}
@@ -600,7 +609,7 @@ const resize = (force = false) => {
 	targetElement.style.setProperty('transform-origin', transformOrigin, 'important');
 	// the width of the target element does not change it is the fixed width of the 4:3 display which is then scaled
 	// the wrapper adds margins and padding to achieve widescreen
-	// targetElement.style.setProperty('width', `${wrapperWidth}px`, 'important');
+	targetElement.style.setProperty('width', `${wrapperWidth}px`, 'important');
 	targetElement.style.setProperty('height', `${wrapperHeight}px`, 'important');
 	targetElement.style.setProperty('position', 'absolute', 'important');
 	targetElement.style.setProperty('left', leftPosition, 'important');
