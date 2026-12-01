@@ -26,6 +26,7 @@ services:
     secrets:
       - host_ca
     ports:
+      - "80:8080"
       - "8080:8080"
     volumes:
       - "./server/music:/app/server/music"
