@@ -11,8 +11,13 @@ const reader = async () => {
 	const availableFiles = rawFiles.filter(mp3Filter);
 	// fall back to the default folder if no files found
 	if (availableFiles.length === 0) {
-		const defaultFiles = await fs.readdir('./server/music/default');
-		availableFiles.push(...defaultFiles.map((file) => `default/${file}`).filter(mp3Filter));
+		try {
+			const defaultFiles = await fs.readdir('./server/music/default');
+			availableFiles.push(...defaultFiles.map((file) => `default/${file}`).filter(mp3Filter));
+		} catch (err) {
+			if (err.code !== 'ENOENT') throw err;
+			// no default folder — nothing to fall back to
+		}
 	}
 
 	// read the metadata
