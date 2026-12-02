@@ -736,8 +736,9 @@
 	},
 	{
 		"city": "St. Louis",
-		"lat": -90.19956,
-		"lon": 38.62775
+		"lat": -90.2578,
+		"lon": 38.6204,
+		"station": "KSUS"
 	},
 	{
 		"city": "Galveston",

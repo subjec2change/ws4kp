@@ -15,11 +15,17 @@ const pointLookup = async (city) => {
 	try {
 		const data = await getHttps(`https://api.weather.gov/points/${city.lon.toFixed(4)},${city.lat.toFixed(4)}`);
 		const point = JSON.parse(data);
-		// also get the first station to speed up regional cities page
-		const stationsRaw = await getHttps(`${point.properties.observationStations}?limit=10`);
-		const stations = JSON.parse(stationsRaw);
-		const station = stations?.features?.find((s) => s?.properties?.stationIdentifier?.length === 4);
-		const id = station?.properties?.stationIdentifier;
+		// optional explicit observation station override (skip nearest-station lookup);
+		// use when the natural nearest station has an unreliable feed (e.g. St. Louis -> KSUS,
+		// since KCPS/KSTL both go stale for hours at a time and drop the tile)
+		let id = city.station;
+		if (!id) {
+			// also get the first station to speed up regional cities page
+			const stationsRaw = await getHttps(`${point.properties.observationStations}?limit=10`);
+			const stations = JSON.parse(stationsRaw);
+			const station = stations?.features?.find((s) => s?.properties?.stationIdentifier?.length === 4);
+			id = station?.properties?.stationIdentifier;
+		}
 		const result = {
 			city: city.city,
 			lat: city.lon.toFixed(4),

@@ -1618,14 +1618,14 @@
 	},
 	{
 		"city": "St. Louis",
-		"lat": "38.6277",
-		"lon": "-90.1996",
+		"lat": "38.6204",
+		"lon": "-90.2578",
 		"point": {
-			"x": 95,
+			"x": 93,
 			"y": 74,
 			"wfo": "LSX"
 		},
-		"id": "KCPS"
+		"id": "KSUS"
 	},
 	{
 		"city": "Galveston",
@@ -1790,7 +1790,7 @@
 			"y": 108,
 			"wfo": "BMX"
 		},
-		"id": "KGAD"
+		"id": "KASN"
 	},
 	{
 		"city": "Louisville",
@@ -3330,7 +3330,7 @@
 			"y": 58,
 			"wfo": "UNR"
 		},
-		"id": "KRCA"
+		"id": "KRAP"
 	},
 	{
 		"city": "La Crosse",
@@ -3979,7 +3979,7 @@
 			"y": 113,
 			"wfo": "FFC"
 		},
-		"id": "KJCA"
+		"id": "KGVL"
 	},
 	{
 		"city": "Waianae",
