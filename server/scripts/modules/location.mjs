@@ -73,11 +73,13 @@ const getWeather = async (latLon, haveDataCallback, attempt = 0) => {
 
 		let { city } = point.properties.relativeLocation.properties;
 		const { state } = point.properties.relativeLocation.properties;
+		// keep the user-selected city as the display name; only fall back to the station's
+		// city when NWS gives us no relativeLocation city (fork change: upstream replaces
+		// the city with the reporting station's, which jumps between airports)
 		const stationInfo = await StationInfo;
 
-		if (StationId in stationInfo) {
-			city = stationInfo[StationId].city;
-			[city] = city.split('/');
+		if (!city && StationId in stationInfo) {
+			[city] = stationInfo[StationId].city.split('/');
 			city = city.replace(/\s+$/, '');
 		}
 

@@ -205,10 +205,11 @@ class CurrentWeather extends WeatherDisplay {
 
 		const wind = (typeof this.data.WindSpeed === 'number') ? this.data.WindDirection.padEnd(3, ' ') + this.data.WindSpeed.toString().padStart(2, ' ') : this.data.WindSpeed;
 
-		// get location (city name) from StationInfo if available (allows for overrides)
+		// show the city the user selected, not the airport whose station data happened to pass quality checks
+		// (upstream shows the reporting station's city, which jumps between airports as observations come and go)
 		// longer name allowed if in wide-enhanced
 		const locationLimit = (settings.wide?.value && settings.enhanced?.value) ? 25 : 20;
-		const location = ((await StationInfo)[this.data.station.properties.stationIdentifier]?.city ?? locationCleanup(this.data.station.properties.name)).substring(0, locationLimit);
+		const location = (this.weatherParameters?.city ?? (await StationInfo)[this.data.station.properties.stationIdentifier]?.city ?? locationCleanup(this.data.station.properties.name)).substring(0, locationLimit);
 
 		const fill = {
 			temp: this.data.Temperature + String.fromCharCode(176),
