@@ -1,3 +1,18 @@
+# ⛈ BJC Kiosk Fork (subjec2change/ws4kp)
+
+> **This is a fork maintained for a fixed-location WeatherStar kiosk in St. Louis, MO.**
+> `main` = deploy branch, synced to upstream **v8.2.4**. It runs in Docker behind a corporate
+> proxy with a custom CA, serves the kiosk on port 80, shows the searched city as the headline
+> (not the reporting airport), pins the regional-map St. Louis tile to the reliable KSUS feed,
+> carries the BJC corner logo, and drops the "More information" footer link.
+>
+> Full list of changes vs upstream, deployment notes, and update procedure:
+> **[docs/fork-changes.md](docs/fork-changes.md)**
+>
+> ![Kiosk running the BJC fork: regional observations with St. Louis reporting](docs/images/kiosk-regional-observations.png)
+
+---
+
 ![Weatherstar 4000+ Current Conditions](https://github.com/netbymatt/ws4kp/blob/main/server/images/social/1200x600.png)
 
 # WeatherStar 4000+
