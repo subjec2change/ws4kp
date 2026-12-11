@@ -13,7 +13,6 @@
 
 ---
 
-![Weatherstar 4000+ Current Conditions](https://github.com/netbymatt/ws4kp/blob/main/server/images/social/1200x600.png)
 
 # WeatherStar 4000+
 
